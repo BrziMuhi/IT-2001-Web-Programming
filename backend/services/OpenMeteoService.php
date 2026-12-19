@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../utils/Logger.php';
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../utils/exceptions.php';
 require_once __DIR__ . '/../utils/Validator.php';
@@ -38,7 +39,7 @@ class OpenMeteoService
 
         $daily = $data['daily'] ?? null;
         if (!isset($daily['time'], $daily['weather_code'], $daily['temperature_2m_max'], $daily['temperature_2m_min'])) {
-            error_log('Open-Meteo forecast answered without the expected daily data: ' . substr(json_encode($data), 0, 300));
+            Logger::error('Open-Meteo forecast missing daily data');
             throw new ServiceUnavailableException('The weather forecast is not available right now.');
         }
 
@@ -82,6 +83,8 @@ class OpenMeteoService
 
     private function request($url, $params)
     {
+        $path = parse_url($url, PHP_URL_PATH);
+        Logger::info("Open-Meteo GET $path");
         $url = $url . '?' . http_build_query($params);
 
         $context = stream_context_create(['http' => [
@@ -94,7 +97,7 @@ class OpenMeteoService
         $raw = @file_get_contents($url, false, $context);
 
         if ($raw === false) {
-            error_log("Open-Meteo request failed (no answer or timeout): $url");
+            Logger::error("Open-Meteo GET $path failed or timed out");
             throw new ServiceUnavailableException('The weather forecast is not available right now.');
         }
 
@@ -103,7 +106,7 @@ class OpenMeteoService
         $data = json_decode($raw, true);
 
         if ($status !== 200 || !is_array($data)) {
-            error_log("Open-Meteo answered with status $status: " . substr($raw, 0, 300));
+            Logger::error("Open-Meteo GET $path invalid response, status=$status");
             throw new ServiceUnavailableException('The weather forecast is not available right now.');
         }
 
