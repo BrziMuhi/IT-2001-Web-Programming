@@ -28,12 +28,15 @@ class ReservationDao extends BaseDao
         return $this->query_unique(self::SELECT . " WHERE r.id = :id", ['id' => $id]);
     }
 
-    public function get_by_user($user_id)
+    public function get_by_user($user_id, $date = null)
     {
-        return $this->query(
-            self::SELECT . " WHERE r.user_id = :user_id ORDER BY r.reservation_date, r.reservation_time",
-            ['user_id' => $user_id]
-        );
+        $sql = self::SELECT . " WHERE r.user_id = :user_id";
+        $params = ['user_id' => $user_id];
+        if ($date !== null) {
+            $sql .= " AND r.reservation_date = :date";
+            $params['date'] = $date;
+        }
+        return $this->query($sql . " ORDER BY r.reservation_date, r.reservation_time", $params);
     }
 
     public function get_by_date($date)

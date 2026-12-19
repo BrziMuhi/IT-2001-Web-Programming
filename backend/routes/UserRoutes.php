@@ -19,6 +19,6 @@ Flight::route('PUT /users/@id:[0-9]+', function ($id) {
 });
 
 Flight::route('DELETE /users/@id:[0-9]+', function ($id) {
-    Flight::user_service()->delete($id);
+    Flight::user_service()->delete($id, Flight::get('user'));
     Flight::json(['message' => 'User deleted.']);
 });

@@ -1,5 +1,10 @@
 <?php
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 const PORT = 8765;
 const BASE = 'http://localhost:' . PORT . '/backend';
 

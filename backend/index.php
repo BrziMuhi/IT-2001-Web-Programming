@@ -44,8 +44,11 @@ require_once __DIR__ . '/routes/ContactMessageRoutes.php';
 require_once __DIR__ . '/routes/WeatherRoutes.php';
 
 Flight::group('', function () {
-    require_once __DIR__ . '/routes/TableRoutes.php';
     require_once __DIR__ . '/routes/ReservationRoutes.php';
+}, [new AuthMiddleware()]);
+
+Flight::group('', function () {
+    require_once __DIR__ . '/routes/TableRoutes.php';
     require_once __DIR__ . '/routes/UserRoutes.php';
 }, [new AuthMiddleware(), new RoleMiddleware([Roles::ADMIN])]);
 

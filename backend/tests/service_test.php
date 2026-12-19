@@ -1,5 +1,10 @@
 <?php
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 require_once __DIR__ . '/../dao/CategoryDao.php';
 require_once __DIR__ . '/../services/BaseService.php';
 require_once __DIR__ . '/../services/CategoryService.php';
@@ -114,16 +119,19 @@ echo "    saved status: {$r1['status']}, table_id: " . var_export($r1['table_id'
 attempt('add: Amina 4th upcoming reservation', fn() => $reservations->add(['user_id' => 2, 'reservation_date' => $future, 'reservation_time' => '13:00', 'guests' => 2]));
 
 $r2 = null;
-attempt('add: Haris, 2026-12-05 20:00, 4 guests', function () use ($reservations, &$r2) {
-    return $r2 = $reservations->add(['user_id' => 3, 'reservation_date' => '2026-12-05', 'reservation_time' => '20:00', 'guests' => 4]);
+$haris = ['id' => 3, 'role' => Roles::USER];
+attempt('add: Haris, 20:00, 4 guests', function () use ($reservations, $future, $haris, &$r2) {
+    return $r2 = $reservations->add(['reservation_date' => $future, 'reservation_time' => '20:00', 'guests' => 4], $haris);
 });
 attempt('assign table 1 (seats 2) to 4 guests', fn() => $reservations->update(['table_id' => 1], $r2['id']));
 attempt('assign table 6 (not in use)', fn() => $reservations->update(['table_id' => 6], $r2['id']));
-attempt('assign table 3 (booked at 19:00 that day)', fn() => $reservations->update(['table_id' => 3], $r2['id']));
+attempt('confirm table 3 for Amina at 19:30', fn() => $reservations->update(['table_id' => 3, 'status' => 'confirmed'], $r1['id']));
+attempt('assign table 3 (booked at 19:30 that day)', fn() => $reservations->update(['table_id' => 3], $r2['id']));
 attempt('assign table 4 and confirm', fn() => $reservations->update(['table_id' => 4, 'status' => 'confirmed'], $r2['id']));
 attempt('update: status "maybe"', fn() => $reservations->update(['status' => 'maybe'], $r2['id']));
-attempt('cancel Haris\'s reservation', fn() => $reservations->cancel($r2['id']));
-attempt('cancel it again', fn() => $reservations->cancel($r2['id']));
+attempt('another customer cannot cancel', fn() => $reservations->cancel($r2['id'], ['id' => 2, 'role' => Roles::USER]));
+attempt('cancel Haris\'s reservation', fn() => $reservations->cancel($r2['id'], $haris));
+attempt('cancel it again', fn() => $reservations->cancel($r2['id'], $haris));
 attempt('get_by_user(999)', fn() => $reservations->get_by_user(999));
 attempt('get_by_date("tomorrow")', fn() => $reservations->get_by_date('tomorrow'));
 
