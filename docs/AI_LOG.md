@@ -23,3 +23,6 @@ Based on my labs from weeks after dao layer(busines logics ,presenataion layer, 
 
 Cases when AI was wrong:
 It was wrong a couple of times, mostly with naming conventions(camelCase, snake_case etc) which gave me trouble connecting for example DAO layer to services and simmilar.It was also wrong when implementing API endpoints, generating brkone api paths. I resolved it by using course github repository.
+
+Milestone 4:
+

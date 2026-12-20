@@ -1,3 +1,27 @@
+#spapp > section {
+  display: none;
+}
+
+#spapp > section:target {
+  display: block;
+}
+
+#admin {
+  padding-top: 120px;
+  min-height: 70vh;
+}
+
+#admin td {
+  min-width: 110px;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+#customer-details, #weather {
+  overflow-wrap: anywhere;
+  margin-bottom: 1rem;
+}
+
 /* Verdant custom styles - small additions on top of the template's main.css */
 
 /* Photo at the top of each menu card */

@@ -1,4 +1,9 @@
 <?php
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 require __DIR__ . '/../../../vendor/autoload.php';
 
 require_once __DIR__ . '/doc_setup.php';

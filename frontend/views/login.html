@@ -12,13 +12,13 @@
                         Login to your Verdant account
                     </p>
 
-                    <form>
+                    <form method="post" id="login-form">
                         <div class="mb-3">
                             <label for="loginEmail" class="form-label">
                                 Email Address
                             </label>
                             <input type="email"
-                                   id="loginEmail"
+                                   id="loginEmail" name="email"
                                    class="form-control"
                                    placeholder="Enter your email"
                                    required>
@@ -29,13 +29,13 @@
                                 Password
                             </label>
                             <input type="password"
-                                   id="loginPassword"
+                                   id="loginPassword" name="password"
                                    class="form-control"
                                    placeholder="Enter your password"
                                    required>
                         </div>
 
-                        <button type="button" class="auth-btn">
+                        <p role="alert" class="text-danger"></p><button type="submit" class="auth-btn">
                             Login
                         </button>
 

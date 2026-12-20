@@ -18,31 +18,14 @@
                         <p>Fill out the form below to request a table.</p>
                     </div>
 
-                    <form id="reservation-form">
+                    <div id="customer-details"></div>
+                    <form id="reservation-form" hidden>
 
                         <div class="row">
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Full Name</label>
-                                <input type="text" class="form-control"
-                                       placeholder="Enter your full name" required>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Email Address</label>
-                                <input type="email" class="form-control"
-                                       placeholder="Enter your email" required>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control"
-                                       placeholder="Enter your phone number" required>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Number of Guests</label>
-                                <select class="form-select" required>
+                                <select name="guests" class="form-select" required>
                                     <option value="">Select guests</option>
                                     <option value="1">1 Person</option>
                                     <option value="2">2 People</option>
@@ -50,33 +33,37 @@
                                     <option value="4">4 People</option>
                                     <option value="5">5 People</option>
                                     <option value="6">6 People</option>
-                                </select>
+                                <option value="7">7 People</option><option value="8">8 People</option></select>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Reservation Date</label>
-                                <input type="date" class="form-control" required>
+                                <label for="booking-date" class="form-label">Reservation Date</label>
+                                <input id="booking-date" name="reservation_date" type="date" class="form-control" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Reservation Time</label>
-                                <input type="time" class="form-control" required>
+                                <input name="reservation_time" min="09:00" max="22:00" type="time" class="form-control" required>
+                            </div>
+
+                            <div class="col-12">
+                                <div id="weather" class="rounded-3 p-3 bg-light" role="status"></div>
                             </div>
 
                             <div class="col-12 mb-3">
                                 <label class="form-label">Special Requests</label>
-                                <textarea class="form-control" rows="4"
+                                <textarea name="special_requests" maxlength="500" class="form-control" rows="4"
                                           placeholder="Any special requests?"></textarea>
                             </div>
 
                         </div>
 
-                        <button type="button" class="submit-btn">
+                        <p role="status"></p><button type="submit" class="submit-btn">
                             Reserve Table
                             <i class="bi bi-calendar-check"></i>
                         </button>
 
-                    </form>
+                    </form><div id="booking-list" class="mt-4"></div>
 
                 </div>
             </div>
