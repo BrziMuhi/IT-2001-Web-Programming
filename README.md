@@ -1,52 +1,59 @@
-# Verdant Restaurant
+# IT-2001-Web-Programming
 
-Verdant is a single-page restaurant application for IT-2001 Web Programming. Guests can browse available dishes and send messages. Customers can book tables, review their reservations and cancel upcoming bookings. Administrators manage the restaurant through the admin panel.
+Project for course IT-2001-Web-Programming
 
-The HTML, CSS and JavaScript frontend uses Bootstrap, jQuery and SPApp. AJAX requests go to FlightPHP routes. Middleware checks the JWT and role for protected operations. Services apply business rules and DAOs use PDO to access MySQL.
+## Verdant — Restaurant Web Application
 
-## Run locally with XAMPP
+### Project description
 
-1. Place the project in `C:\xampp\htdocs\MuhamedSekic\IT-2001-Web-Programming`. Start Apache and MySQL. Enable Apache rewrite rules and allow `.htaccess` overrides. Use PHP 8.2 or later with PDO MySQL and cURL, and install Composer.
-2. From the repository root in PowerShell, install the PHP dependencies and create the local configuration if it is missing.
+Verdant is a restaurant website where visitors can browse the menu, learn about the restaurant, send contact messages and request table reservations. The project also includes registered customer accounts and an administration interface for managing restaurant data.
 
-```powershell
-composer install --working-dir=backend
-if (!(Test-Path backend/config/config.php)) {
-    Copy-Item backend/config/config.example.php backend/config/config.php
-}
-php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
-```
+### Roles
 
-3. In `backend/config/config.php`, set the default value in `JWT_SECRET()` to the generated string. Set the database host, port, name, user and password to match XAMPP. The sample database is named `verdant`. Apache environment variables with the same names override these defaults. Keep the local configuration private.
-4. **Back up any existing verdant database first.** The sample SQL drops and recreates it. On a fresh local installation, open [phpMyAdmin](http://localhost/phpmyadmin/), select Import and choose [verdant.sql](backend/database/verdant.sql).
-5. Make sure PHP can write to `backend/logs/`. Open [Verdant](http://localhost/MuhamedSekic/IT-2001-Web-Programming/frontend/#home). Adjust the URL if your folder differs. Internet access is needed for jQuery, Swagger UI and the external services.
+**Admin**
+- Manages restaurant tables and reservations.
+- Adds, updates and deletes menu items and categories.
+- Manages registered users.
+- Views and manages customer contact messages.
 
-## Local sample accounts
+**User (Customer)**
+- Registers and logs into their account.
+- Browses the restaurant menu and food categories.
+- Makes, views and cancels their own reservations.
+- Views restaurant information and contacts the restaurant.
 
-| Role | Email | Password | Access |
-| --- | --- | --- | --- |
-| Customer | amina@example.com | user123 | Create, view and cancel personal reservations |
-| Admin | admin@verdant.com | admin123 | Manage all six entities |
+### Database entities and relationships
 
-These accounts come from the sample SQL. Replace the demo credentials before public deployment.
+- Users – One user can have multiple reservations.
+- Reservations – Each reservation belongs to a user and can be assigned to a restaurant table.
+- Restaurant tables – One table can have multiple reservations at different times.
+- Categories – One category can contain multiple menu items.
+- Menu items – Each menu item belongs to one category.
+- Contact messages – Messages can be submitted by registered users or visitors.
 
-## Data relationships
+### Test accounts
 
-- Each user can have many reservations. Deleting a user also deletes their reservations.
-- A reservation belongs to one user and can have one assigned restaurant table. Deleting a table clears its assignment.
-- Each menu item belongs to one category. Move or delete its dishes before deleting a category.
-- Contact messages can belong to a user or come from a guest. Deleting a user keeps their messages and clears the link.
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@verdant.com | admin123 |
+| User | amina@example.com | user123 |
 
-In the admin panel, edit a menu item and set its image URL to an HTTP or HTTPS link or a file under `assets/img/` relative to the frontend. Dishes without a working photo still show their name and price.
+### External API
 
-## API and logs
+The application uses [Open-Meteo](https://open-meteo.com/) to retrieve weather information for Vitez. When a customer selects a reservation date, the application recommends indoor or outdoor seating based on weather conditions.
 
-Open [Swagger UI](http://localhost/MuhamedSekic/IT-2001-Web-Programming/backend/public/v1/docs/). Run `POST /auth/login` with a sample email and password. Paste the returned token into **Authorize** without quotes or the Bearer prefix. Run `GET /auth/me` to confirm your identity and role.
+### How to run the project locally
 
-- Open-Meteo supplies a 16-day Vitez forecast through `GET /weather/forecast?city=Vitez&days=16`. Select a reservation date to see indoor or outdoor seating advice. Booking still works if the forecast is unavailable.
+1. Install XAMPP and Composer.
+2. Place the project inside the `htdocs` directory.
+3. Start Apache and MySQL.
+4. Import `backend/database/verdant.sql` using phpMyAdmin. Back up any existing Verdant database first.
+5. Open the backend directory in the terminal and run `composer install`.
+6. Copy `config.example.php` to `config.php` inside `backend/config/` and configure the database credentials and JWT secret.
+7. Open the application in your browser.
 
-Use `backend/logs/info.log` to trace requests, successful logins, registrations and external calls. Check `backend/logs/error.log` for rejected requests, failed logins and service errors.
+### Links
 
-## Deployment
-
-The public URL is pending Milestone 5.
+- [Local application](http://localhost/MuhamedSekic/IT-2001-Web-Programming/frontend/#home)
+- [Swagger documentation](http://localhost/MuhamedSekic/IT-2001-Web-Programming/backend/public/v1/docs/)
+- Deployed application – To be added in Milestone 5.
