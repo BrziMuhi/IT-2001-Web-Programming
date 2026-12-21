@@ -2,6 +2,7 @@
 
 class Config
 {
+    public static function MEALDB_KEY() { return self::get_env('MEALDB_KEY', ''); }
     public static function DB_HOST() { return self::get_env('DB_HOST', 'localhost'); }
     public static function DB_PORT() { return self::get_env('DB_PORT', 3306); }
     public static function DB_NAME() { return self::get_env('DB_NAME', 'verdant'); }

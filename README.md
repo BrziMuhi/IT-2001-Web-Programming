@@ -42,6 +42,10 @@ Verdant is a restaurant website where visitors can browse the menu, learn about 
 
 The application uses [Open-Meteo](https://open-meteo.com/) to retrieve weather information for Vitez. When a customer selects a reservation date, the application recommends indoor or outdoor seating based on weather conditions.
 
+The application also uses [TheMealDB](https://www.themealdb.com/)
+to display random recipes on the home page, including ingredients,
+preparation instructions and images.
+
 ### How to run the project locally
 
 1. Install XAMPP and Composer.

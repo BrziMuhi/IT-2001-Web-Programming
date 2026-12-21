@@ -26,3 +26,33 @@ It was wrong a couple of times, mostly with naming conventions(camelCase, snake_
 
 Milestone 4:
 
+For this milestone I used ChatGPT and Codex alongside the professor's
+course repository, mostly following examples from Week 7, Week 8,
+Week 9 and Week 10.
+
+I used AI for implementing and understanding JWT authentication,
+authorization, middleware, request logging, error handling, API testing
+and connecting my frontend with the backend using AJAX.
+
+The prompts I used are usually similar to this format:
+
+Lets cover this document,following the course repository code, explain your code step by step, dont modify anything without my permission etc.
+
+
+Cases when AI was wrong:
+
+   AI initially implemented the restaurant menu using hardcoded images.
+   During the milestone audit we noticed that changing image URLs
+   through the admin dashboard would not affect the displayed images.
+   This was fixed by retrieving image URLs from the backend and
+   displaying them dynamically.
+
+ AI generated a browser test that expected an administration table
+   to exist even when there were no reservations in the database.
+   The test failed because the dashboard displayed "No records yet".
+   This was resolved by checking for the Add new button instead.
+
+
+I also used AI to explain individual functions, understand the
+difference between authentication and authorization, and understand
+how AJAX requests travel through the application.

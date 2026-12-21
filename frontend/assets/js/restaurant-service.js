@@ -1,4 +1,8 @@
 const RestaurantService = {
+    recipe() {
+        return RestClient.get("meals/random");
+    },
+
     menu() {
         return $.when(RestClient.get("categories"), RestClient.get("menu-items?available=1"));
     },

@@ -11,6 +11,7 @@ require_once __DIR__ . '/middleware/AuthMiddleware.php';
 require_once __DIR__ . '/middleware/RoleMiddleware.php';
 require_once __DIR__ . '/services/ContactMessageService.php';
 require_once __DIR__ . '/services/OpenMeteoService.php';
+require_once __DIR__ . '/services/MealDbService.php';
 
 Flight::register('category_service', 'CategoryService');
 Flight::register('menu_item_service', 'MenuItemService');
@@ -20,6 +21,7 @@ Flight::register('user_service', 'UserService');
 Flight::register('auth_service', 'AuthService');
 Flight::register('contact_message_service', 'ContactMessageService');
 Flight::register('open_meteo_service', 'OpenMeteoService');
+Flight::register('meal_service', 'MealDbService');
 
 require_once __DIR__ . '/middleware/RequestLogMiddleware.php';
 require_once __DIR__ . '/middleware/ErrorMiddleware.php';
@@ -42,6 +44,7 @@ require_once __DIR__ . '/routes/CategoryRoutes.php';
 require_once __DIR__ . '/routes/MenuItemRoutes.php';
 require_once __DIR__ . '/routes/ContactMessageRoutes.php';
 require_once __DIR__ . '/routes/WeatherRoutes.php';
+require_once __DIR__ . '/routes/MealRoutes.php';
 
 Flight::group('', function () {
     require_once __DIR__ . '/routes/ReservationRoutes.php';

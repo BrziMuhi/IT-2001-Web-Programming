@@ -2,6 +2,33 @@ function errorMessage(xhr) {
     return xhr.responseJSON?.error || "Unable to reach Verdant. Please try again.";
 }
 
+function loadRecipe() {
+    const button = $("#recipe-next").prop("disabled", true);
+    const status = $("#recipe-status").text("Finding a recipe…");
+    const details = $("#recipe-details").prop("open", false).prop("hidden", true);
+    const photo = $("#recipe-photo").prop("hidden", true);
+    $("#recipe-name").text("Recipe inspiration");
+    RestaurantService.recipe().done(function (recipe) {
+        $("#recipe-name").text(recipe.name);
+        status.text(recipe.cuisine ? recipe.cuisine + " cuisine" : "");
+        if (recipe.image.startsWith("https://www.themealdb.com/")) {
+            photo.prop("hidden", false);
+            photo.find("img").on("error", () => photo.prop("hidden", true))
+                .attr({ src: recipe.image, alt: recipe.name });
+        }
+        const list = details.find("ul").empty();
+        recipe.ingredients.forEach(item => $("<li>").text(item).appendTo(list));
+        details.find(".recipe-steps").text(recipe.instructions);
+        details.prop("hidden", false);
+        button.text("Try another recipe");
+    }).fail(function (xhr) {
+        status.text(errorMessage(xhr));
+        button.text("Try again");
+    }).always(() => button.prop("disabled", false));
+}
+
+$(document).on("click", "#recipe-next", loadRecipe);
+
 function loadMenu() {
     const cards = $("#menu-cards").text("Loading menu…");
     RestaurantService.menu().done(function (categories, items) {

@@ -5,7 +5,7 @@ $(document).ready(function () {
         templateDir: "views/"
     });
 
-    app.route({ view: "home" });
+    app.route({ view: "home", onCreate: loadRecipe });
     app.route({ view: "menu", onReady: loadMenu });
     app.route({ view: "reservations", onReady: loadReservations });
     app.route({ view: "admin", onReady: loadAdmin });
