@@ -43,6 +43,29 @@
 </section>
 <!-- /Hero Section -->
 
+<section id="recipe" class="section">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-md-5" id="recipe-photo" hidden>
+                <img class="w-100 rounded-4" alt="" loading="lazy">
+            </div>
+            <div class="col-md-7">
+                <p class="text-uppercase small fw-semibold text-success">Cook at home · TheMealDB</p>
+                <h2 id="recipe-name">Recipe inspiration</h2>
+                <p id="recipe-status" role="status"></p>
+                <details id="recipe-details" class="mb-4" hidden>
+                    <summary class="fw-semibold">View recipe</summary>
+                    <h3 class="h5 mt-3">Ingredients</h3>
+                    <ul></ul>
+                    <h3 class="h5">Method</h3>
+                    <p class="recipe-steps"></p>
+                </details>
+                <button type="button" id="recipe-next" class="btn btn-outline-success">Try another recipe</button>
+            </div>
+        </div>
+    </div>
+</section>
+
 
 <!-- Call To Action Section -->
 <section id="call-to-action"

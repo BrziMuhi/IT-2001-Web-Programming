@@ -1,7 +1,22 @@
 
 # Dependencies
 node_modules/
-vendor/
+/backend/vendor/
+/frontend/assets/vendor/**
+!/frontend/assets/vendor/**/
+!/frontend/assets/vendor/bootstrap/css/bootstrap.min.css
+!/frontend/assets/vendor/bootstrap/js/bootstrap.bundle.min.js
+!/frontend/assets/vendor/bootstrap-icons/bootstrap-icons.css
+!/frontend/assets/vendor/bootstrap-icons/fonts/*.woff*
+!/frontend/assets/vendor/aos/aos.css
+!/frontend/assets/vendor/aos/aos.js
+!/frontend/assets/vendor/glightbox/css/glightbox.min.css
+!/frontend/assets/vendor/glightbox/js/glightbox.min.js
+!/frontend/assets/vendor/swiper/swiper-bundle.min.css
+!/frontend/assets/vendor/swiper/swiper-bundle.min.js
+!/frontend/assets/vendor/purecounter/purecounter_vanilla.js
+!/frontend/assets/vendor/typed.js/typed.umd.js
+!/frontend/assets/vendor/spapp/jquery.spapp.min.js
 
 # Backend logs
 backend/logs/*
@@ -16,3 +31,5 @@ backend/config/config.php
 .DS_Store
 Thumbs.db
 .vscode/
+
+backend/tests/

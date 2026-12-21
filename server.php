@@ -2,6 +2,11 @@
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $file = __DIR__ . $path;
 
+if (preg_match('/\.log$/i', rawurldecode($path))) {
+    http_response_code(403);
+    return true;
+}
+
 if (is_dir($file) && is_file(rtrim($file, '/') . '/index.html')) {
     header('Content-Type: text/html; charset=utf-8');
     readfile(rtrim($file, '/') . '/index.html');

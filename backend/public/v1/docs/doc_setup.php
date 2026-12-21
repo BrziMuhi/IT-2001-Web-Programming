@@ -5,9 +5,29 @@ use OpenApi\Attributes as OA;
 #[OA\Info(
     title: 'Verdant API',
     version: '1.0',
-    description: 'REST API of the Verdant restaurant: menu, tables, reservations, users and contact messages.'
+    description: 'Run POST /auth/login or POST /auth/register. Copy the token value into Authorize without quotes or the Bearer prefix. Use GET /auth/me to check your identity and role. Locked endpoints require a valid token.'
 )]
 #[OA\Server(url: '../../..', description: 'This backend')]
+#[OA\SecurityScheme(securityScheme: 'bearerAuth', type: 'http', scheme: 'bearer', bearerFormat: 'JWT')]
+#[OA\OpenApi(security: [['bearerAuth' => []]])]
+#[OA\Response(
+    response: 'Unauthorized',
+    description: 'Missing, invalid or expired JWT, or the account no longer exists.',
+    content: new OA\JsonContent(ref: '#/components/schemas/Error')
+)]
+#[OA\Response(
+    response: 'Forbidden',
+    description: 'Your role or reservation ownership does not allow this action.',
+    content: new OA\JsonContent(ref: '#/components/schemas/Error')
+)]
+#[OA\Schema(
+    schema: 'AuthResponse',
+    required: ['user', 'token'],
+    properties: [
+        new OA\Property(property: 'user', ref: '#/components/schemas/User'),
+        new OA\Property(property: 'token', type: 'string', description: 'Signed JWT. The default lifetime is 24 hours.')
+    ]
+)]
 #[OA\Schema(
     schema: 'Error',
     properties: [
@@ -80,9 +100,9 @@ use OpenApi\Attributes as OA;
 )]
 #[OA\Schema(
     schema: 'ReservationInput',
-    required: ['user_id', 'reservation_date', 'reservation_time', 'guests'],
+    required: ['reservation_date', 'reservation_time', 'guests'],
     properties: [
-        new OA\Property(property: 'user_id', type: 'integer', example: 2),
+        new OA\Property(property: 'user_id', type: 'integer', example: 2, description: 'Required for admin bookings. For customers the server uses the signed-in account.'),
         new OA\Property(property: 'reservation_date', type: 'string', format: 'date', example: '2026-12-20'),
         new OA\Property(property: 'reservation_time', type: 'string', example: '19:30'),
         new OA\Property(property: 'guests', type: 'integer', example: 4),

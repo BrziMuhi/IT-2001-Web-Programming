@@ -6,6 +6,7 @@ class WeatherPaths
 {
     #[OA\Get(
         path: '/weather/forecast',
+        security: [],
         summary: 'Weather forecast for a city',
         description: 'Uses the external API Open-Meteo: first the city is looked up (geocoding), then its forecast is loaded. If Open-Meteo is slow or down, the answer is 503 and the rest of the API keeps working.',
         tags: ['weather'],

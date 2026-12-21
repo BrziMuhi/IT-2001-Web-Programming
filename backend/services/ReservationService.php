@@ -3,6 +3,7 @@ require_once __DIR__ . '/BaseService.php';
 require_once __DIR__ . '/../dao/ReservationDao.php';
 require_once __DIR__ . '/../dao/UserDao.php';
 require_once __DIR__ . '/../dao/RestaurantTableDao.php';
+require_once __DIR__ . '/../utils/Roles.php';
 
 class ReservationService extends BaseService
 {
@@ -22,8 +23,40 @@ class ReservationService extends BaseService
         $this->table_dao = new RestaurantTableDao();
     }
 
-    public function add($reservation)
+    private function check_owner($user_id, $current_user)
     {
+        if ($current_user['role'] !== Roles::ADMIN && (int) $user_id !== (int) $current_user['id']) {
+            throw new ForbiddenException('You can only access your own reservations.');
+        }
+    }
+
+    public function get_for_user($current_user, $date = null, $user_id = null)
+    {
+        if ($user_id !== null) {
+            $this->check_owner($user_id, $current_user);
+            return $this->get_by_user($user_id);
+        }
+        if ($current_user['role'] === Roles::ADMIN) {
+            return $date === null ? $this->get_all() : $this->get_by_date($date);
+        }
+        if ($date !== null) {
+            Validator::date($date, 'date');
+        }
+        return $this->dao->get_by_user($current_user['id'], $date);
+    }
+
+    public function get_by_id_for($id, $current_user)
+    {
+        $reservation = $this->get_by_id($id);
+        $this->check_owner($reservation['user_id'], $current_user);
+        return $reservation;
+    }
+
+    public function add($reservation, $current_user = null)
+    {
+        if ($current_user !== null && $current_user['role'] !== Roles::ADMIN) {
+            $reservation['user_id'] = $current_user['id'];
+        }
         $reservation = $this->normalize($reservation);
         $reservation['status'] = 'pending';
         $reservation['table_id'] = null;
@@ -51,9 +84,9 @@ class ReservationService extends BaseService
         return parent::update($this->normalize($reservation), $id);
     }
 
-    public function cancel($id)
+    public function cancel($id, $current_user)
     {
-        $reservation = $this->get_by_id($id);
+        $reservation = $this->get_by_id_for($id, $current_user);
 
         if (!in_array($reservation['status'], ['pending', 'confirmed'])) {
             throw new ValidationException("Only pending or confirmed reservations can be cancelled.");

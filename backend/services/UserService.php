@@ -37,6 +37,14 @@ class UserService extends BaseService
         return parent::update($this->normalize($user), $id);
     }
 
+    public function delete($id, $current_user = null)
+    {
+        if ($current_user !== null && (int) $id === (int) $current_user['id']) {
+            throw new ForbiddenException('You cannot delete your own account.');
+        }
+        parent::delete($id);
+    }
+
     protected function validate($user, $id = null)
     {
         Validator::required($user, ['first_name', 'last_name', 'email', 'role']);
